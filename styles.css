@@ -1,0 +1,41 @@
+:root{--bg:#0B0C10;--card:#12131a;--muted:#a7a7b3;--text:#f5f5f7;--line:rgba(255,255,255,.10);--p:#8b5cf6;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:var(--text);background:radial-gradient(1200px 800px at 50% 10%, rgba(139,92,246,.20), transparent 60%),var(--bg);}
+#app{max-width:720px;margin:0 auto;padding:12px 12px 32px;}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px;position:sticky;top:0;background:linear-gradient(to bottom, rgba(11,12,16,.92), rgba(11,12,16,.72));backdrop-filter:blur(10px);z-index:5;}
+.brand{font-weight:800;letter-spacing:.2px}
+.screen{display:none;}
+.screen.active{display:block;}
+.card{background:rgba(18,19,26,.92);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 14px 44px rgba(0,0,0,.35);}
+.subcard{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+h1{font-size:22px;margin:0 0 10px}
+.muted{color:var(--muted);font-size:14px;line-height:1.4}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row.space{align-items:center;justify-content:space-between}
+.primary,.secondary,.chipBtn,.convo{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:750;cursor:pointer;background:rgba(255,255,255,.06);color:var(--text)}
+.primary{background:linear-gradient(135deg, rgba(139,92,246,.95), rgba(236,72,153,.78));border-color:transparent}
+.secondary{background:rgba(255,255,255,.05)}
+.chipBtn{padding:10px 12px;border-radius:999px;font-weight:700}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.subhead{font-weight:800;font-size:14px;letter-spacing:.2px;margin-bottom:8px;opacity:.92}
+.ice{font-weight:750;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:10px;margin-top:10px}
+.grid.small{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vibeBtn,.sigBtn{width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;padding:12px;background:rgba(255,255,255,.05);cursor:pointer}
+.vibeBtn.on{outline:2px solid rgba(139,92,246,.65);background:rgba(139,92,246,.16)}
+.vibeTop{font-size:11px;color:rgba(245,245,247,.62);letter-spacing:.5px}
+.vibeMain{display:flex;gap:10px;align-items:center;font-weight:800;margin-top:4px}
+.vibeMain .e{font-size:20px}
+.chipRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:750;font-size:13px}
+.resultTop{display:flex;align-items:baseline;gap:12px}
+.pct{font-size:54px;font-weight:900;letter-spacing:-1px}
+.hold{width:100%;height:140px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.05);position:relative;overflow:hidden}
+.holdInner{position:relative;z-index:2;font-weight:900;font-size:20px}
+.ring{position:absolute;inset:-40%;background:radial-gradient(circle at 50% 50%, rgba(139,92,246,.35), rgba(139,92,246,0) 60%);transform:scale(0);transition:transform .08s linear;z-index:1}
+.sigBig{font-size:64px;margin:12px 0}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.convo{text-align:left;background:rgba(255,255,255,.05)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(18,19,26,.95);border:1px solid var(--line);padding:10px 12px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease;}
+.toast.show{opacity:1}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0C10" />
+  <title>Guess my vibe</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">👀 <span>Guess my vibe</span></div>
+      <button id="btnTopHome" class="chipBtn" type="button">Home</button>
+    </header>
+
+    <main>
+      <section id="scr_home" class="screen">
+        <div class="card">
+          <h1>Your vibe</h1>
+          <div id="homeTraits" class="chipRow"></div>
+          <div class="row">
+            <button id="btnChallenge" class="primary" type="button">Challenge a friend</button>
+            <button id="btnEdit" class="secondary" type="button">Edit traits</button>
+          </div>
+          <div class="divider"></div>
+          <div class="subcard">
+            <div class="subhead">Today’s icebreaker</div>
+            <div id="dailyIce" class="ice"></div>
+            <button id="btnCopyIce" class="chipBtn" type="button">Copy</button>
+          </div>
+          <div class="subcard">
+            <div class="subhead">This week’s vibe report (device-only)</div>
+            <div id="weeklyReport" class="muted"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scr_setup" class="screen">
+        <div class="card">
+          <h1>Pick 3 traits</h1>
+          <p class="muted">These stay on your device. You can change them any time.</p>
+          <div id="traitGrid" class="grid"></div>
+          <div class="row space">
+            <div id="setupCounter" class="muted">3 left</div>
+            <button id="btnSaveSelf" class="primary" type="button" disabled>Save</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="scr_ping" class="screen">
+        <div class="card">
+          <h1>I sent you something 👀</h1>
+          <p class="muted">Open it — it takes 5 seconds.</p>
+          <div class="row">
+            <button id="btnPingOpen" class="primary" type="button">Open</button>
+            <button id="btnPingShare" class="secondary" type="button">Send ping</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="scr_signal_inbox" class="screen">
+        <div class="card">
+          <h1 id="sigTitle">A signal</h1>
+          <div id="sigBig" class="sigBig">👀</div>
+          <p id="sigBody" class="muted"></p>
+          <div class="row">
+            <button id="btnSigGuess" class="primary" type="button">Guess their vibe</button>
+            <button id="btnSigReply" class="secondary" type="button">Send signal back</button>
+          </div>
+          <button id="btnSigConvo" class="chipBtn" type="button">Conversation starter</button>
+        </div>
+      </section>
+
+      <section id="scr_guess_intro" class="screen">
+        <div class="card">
+          <h1>Guess their vibe</h1>
+          <p class="muted">Pick 3 traits. They’ll see your match when they reveal.</p>
+          <div class="row">
+            <button id="btnStartGuess" class="primary" type="button">Start</button>
+            <button id="btnGuessBackHome" class="secondary" type="button">Home</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="scr_guess" class="screen">
+        <div class="card">
+          <h1>Pick 3 traits</h1>
+          <div id="guessGrid" class="grid"></div>
+          <div class="row space">
+            <div id="guessCounter" class="muted">3 left</div>
+            <button id="btnSendGuess" class="primary" type="button" disabled>Send guess</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="scr_guess_sent" class="screen">
+        <div class="card">
+          <h1>Sent ✅</h1>
+          <p class="muted">Now wait for them to reveal.</p>
+          <div class="row">
+            <button id="btnGuessPing" class="primary" type="button">Send ping 👀</button>
+            <button id="btnBecomeCreator" class="secondary" type="button">Start my vibe</button>
+          </div>
+          <div class="row">
+            <button id="btnGuessSignal" class="chipBtn" type="button">Send a signal</button>
+            <button id="btnGuessConvo" class="chipBtn" type="button">Conversation starter</button>
+          </div>
+          <button id="btnCloseSent" class="secondary" type="button">Done</button>
+        </div>
+      </section>
+
+      <section id="scr_hold" class="screen">
+        <div class="card">
+          <h1>Hold to reveal</h1>
+          <p class="muted">Press & hold for a moment.</p>
+          <button id="holdBtn" class="hold" type="button">
+            <span class="holdInner">Hold</span>
+            <span id="holdRing" class="ring"></span>
+          </button>
+          <div id="incomingChips" class="chipRow"></div>
+          <button id="btnHoldHome" class="secondary" type="button">Home</button>
+        </div>
+      </section>
+
+      <section id="scr_result" class="screen">
+        <div class="card">
+          <div class="resultTop">
+            <div class="pct" id="resPct">0%</div>
+            <div class="muted" id="resLine">…</div>
+          </div>
+          <div class="divider"></div>
+          <div class="subhead">Your friends think you are</div>
+          <div id="resTopTraits" class="chipRow"></div>
+          <div class="muted" id="resMeta"></div>
+
+          <div class="row">
+            <button id="btnShareStory" class="primary" type="button">Share story card</button>
+            <button id="btnShareText" class="secondary" type="button">Share text</button>
+          </div>
+
+          <div class="row">
+            <button id="btnResultSignal" class="chipBtn" type="button">Send a signal</button>
+            <button id="btnResultPing" class="chipBtn" type="button">Send ping 👀</button>
+            <button id="btnResultConvo" class="chipBtn" type="button">Conversation starter</button>
+          </div>
+
+          <button id="btnResultDone" class="secondary" type="button">Home</button>
+        </div>
+      </section>
+
+      <section id="scr_signal_pick" class="screen">
+        <div class="card">
+          <h1>Send a signal</h1>
+          <p class="muted">Low-pressure. Link-based. No accounts.</p>
+          <div id="signalGrid" class="grid small"></div>
+          <button id="btnSignalBack" class="secondary" type="button">Back</button>
+        </div>
+      </section>
+
+      <section id="scr_convo" class="screen">
+        <div class="card">
+          <h1>Conversation starter</h1>
+          <p class="muted">Tap a line to copy.</p>
+          <div class="stack">
+            <button id="convo1" class="convo" type="button"></button>
+            <button id="convo2" class="convo" type="button"></button>
+            <button id="convo3" class="convo" type="button"></button>
+          </div>
+          <button id="btnConvoBack" class="secondary" type="button">Back</button>
+        </div>
+      </section>
+
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
